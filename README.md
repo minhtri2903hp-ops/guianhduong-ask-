@@ -33,19 +33,32 @@
     }
 
     .miku-box {
-      width: 220px;
-      max-width: 100%;
+      width: 190px;
+      height: 190px;
       margin: 0 auto 18px;
-      border-radius: 16px;
-      overflow: hidden;
+      border-radius: 20px;
       background: #f0fdfa;
+      border: 2px solid #b2ece8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
     }
 
-    .miku-img {
-      width: 100%;
-      height: auto;
-      display: block;
-      object-fit: cover;
+    .miku-svg {
+      width: 165px;
+      height: 165px;
+      animation: bounceMiku 1.6s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    @keyframes bounceMiku {
+      0%, 100% {
+        transform: translateY(0) scaleY(1);
+      }
+      50% {
+        transform: translateY(-7px) scaleY(1.03);
+      }
     }
 
     h1 {
@@ -104,17 +117,37 @@
 <body>
   <div class="card">
     <div class="miku-box">
-      <!-- Dán link trực tiếp đuôi .gif của Hatsune Miku vào src="..." bên dưới -->
-      <img
-        id="mikuGif"
-        class="miku-img"
-        src="https://media.tenor.com/images/hatsune-miku-cute.gif"
-        alt="Hatsune Miku"
-        onerror="this.style.display='none'; document.getElementById('gifFallback').style.display='block';"
-      />
-      <div id="gifFallback" style="display:none; padding: 14px; font-size: 0.9rem; color: #0d7a73;">
-        (Chưa gắn link .gif trực tiếp — dán link ảnh GIF Miku vào mục <code>src</code> trong code là hiện ngay!)
-      </div>
+      <svg class="miku-svg" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+        <!-- Tóc đuôi đôi trái & phải -->
+        <path d="M45 48 C15 65, 12 125, 28 168 C38 145, 38 95, 52 68 Z" fill="#39c5bb" />
+        <path d="M135 48 C165 65, 168 125, 152 168 C142 145, 142 95, 128 68 Z" fill="#39c5bb" />
+
+        <!-- Áo & cà vạt -->
+        <path d="M55 128 L125 128 L135 172 L45 172 Z" fill="#2b2d42" />
+        <polygon points="82,130 98,130 93,156 87,156" fill="#39c5bb" />
+        <rect x="85" y="128" width="10" height="6" rx="2" fill="#ff4d6d" />
+
+        <!-- Đầu & mái -->
+        <circle cx="90" cy="84" r="38" fill="#ffe5d9" />
+        <path d="M52 78 C54 44, 126 44, 128 78 C116 62, 104 60, 96 74 C88 58, 66 60, 52 78 Z" fill="#39c5bb" />
+
+        <!-- Kẹp tóc đỏ -->
+        <rect x="48" y="64" width="10" height="6" rx="2" fill="#ff4d6d" />
+        <rect x="122" y="64" width="10" height="6" rx="2" fill="#ff4d6d" />
+
+        <!-- Mắt & miệng -->
+        <ellipse cx="74" cy="88" rx="6" ry="8" fill="#1d9a91" />
+        <circle cx="72" cy="85" r="2.2" fill="#ffffff" />
+        <ellipse cx="106" cy="88" rx="6" ry="8" fill="#1d9a91" />
+        <circle cx="104" cy="85" r="2.2" fill="#ffffff" />
+
+        <!-- Má hồng -->
+        <ellipse cx="64" cy="97" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7" />
+        <ellipse cx="116" cy="97" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7" />
+
+        <!-- Nụ cười -->
+        <path d="M83 99 Q90 106 97 99" stroke="#c9184a" stroke-width="2.5" fill="none" stroke-linecap="round" />
+      </svg>
     </div>
 
     <h1 id="question">Làm người yêu mình nhé?</h1>
@@ -135,37 +168,33 @@
     const btnGroup = document.getElementById("btnGroup");
 
     let noClickCount = 0;
-    let yesFontSize = 1; // rem
-    let yesPadY = 12;    // px
-    let yesPadX = 24;    // px
+    let yesFontSize = 1;
+    let yesPadY = 12;
+    let yesPadX = 24;
 
     const noTexts = [
       "Thật hả? :(",
       "Nghĩ kỹ lại đi mà...",
       "Đừng bấm nút này nữa!",
-      "Miku buồn lắm đó nha",
+      "Buồn lắm đó nha",
       "Cho mình cơ hội đi mà",
       "Thôi đừng từ chối nữa...",
       "Bấm nút xanh bên kia đi!"
     ];
 
     noBtn.addEventListener("click", () => {
-      // Đổi chữ nút từ chối
       noBtn.textContent = noTexts[Math.min(noClickCount, noTexts.length - 1)];
       noClickCount++;
 
-      // Phóng to nút Đồng ý
       yesFontSize += 0.35;
       yesPadY += 5;
       yesPadX += 10;
       yesBtn.style.fontSize = yesFontSize + "rem";
       yesBtn.style.padding = yesPadY + "px " + yesPadX + "px";
 
-      // Thu nhỏ dần nút Không nha
       const noScale = Math.max(0.35, 1 - noClickCount * 0.1);
       noBtn.style.transform = `scale(${noScale})`;
 
-      // Bấm quá 8 lần thì nút Không nha biến mất hẳn
       if (noClickCount >= 8) {
         noBtn.style.display = "none";
       }
